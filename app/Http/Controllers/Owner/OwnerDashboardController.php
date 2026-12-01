@@ -4,8 +4,12 @@ namespace App\Http\Controllers\Owner;
 
 use App\Http\Controllers\Controller;
 use App\Services\Analytics\SalesAnalyticsService;
+use App\Services\Owner\DatabaseResetService;
 use App\Services\Owner\OwnerDashboardService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -79,5 +83,37 @@ class OwnerDashboardController extends Controller
             'report'     => $this->dashboardService->getPayablesDetails(),
         ]);
     }
-}
 
+    /**
+     * Reset seluruh database ke kondisi awal (seed). Wajib mengetik "CONFIRM".
+     * Setelah reset, semua sesi login hilang sehingga user diarahkan ke halaman login.
+     */
+    public function resetDatabase(Request $request, DatabaseResetService $resetService): RedirectResponse
+    {
+        abort_unless($request->user()?->isOwnerLevel(), 403, 'Hanya Owner / Super Admin yang dapat mereset database.');
+
+        $request->validate([
+            'confirmation' => ['required', 'string'],
+        ]);
+
+        if ($request->input('confirmation') !== DatabaseResetService::CONFIRMATION_WORD) {
+            throw ValidationException::withMessages([
+                'confirmation' => 'Ketik "CONFIRM" (huruf kapital) untuk melanjutkan reset database.',
+            ]);
+        }
+
+        $actor = $request->user()->username ?? $request->user()->email ?? (string) $request->user()->id;
+
+        try {
+            $resetService->reset($actor);
+        } catch (\RuntimeException $e) {
+            throw ValidationException::withMessages(['confirmation' => $e->getMessage()]);
+        }
+
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->with('status', 'Database berhasil direset ke kondisi awal. Silakan login kembali.');
+    }
+}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import OwnerLayout from '@/Layouts/OwnerLayout';
 import SalesAnalysisSection from '@/Components/SalesAnalytics/OwnerSummary';
 import {
@@ -20,6 +20,7 @@ import {
     ExternalLink,
     Clock,
     X,
+    DatabaseZap,
 } from 'lucide-react';
 
 const formatRp = (val) => 'Rp ' + Number(val || 0).toLocaleString('id-ID');
@@ -35,6 +36,24 @@ export default function OwnerDashboard({
     const [approvalModal, setApprovalModal] = useState({ open: false, order: null });
     const [rejectModal, setRejectModal] = useState({ open: false, order: null, reason: '', adjustedDiscount: 10 });
     const [processing, setProcessing] = useState(false);
+
+    // Reset Database (Danger Zone)
+    const [resetModalOpen, setResetModalOpen] = useState(false);
+    const resetForm = useForm({ confirmation: '' });
+    const canReset = resetForm.data.confirmation === 'CONFIRM';
+
+    const closeResetModal = () => {
+        if (resetForm.processing) return;
+        setResetModalOpen(false);
+        resetForm.reset();
+        resetForm.clearErrors();
+    };
+
+    const handleResetDatabase = (e) => {
+        e.preventDefault();
+        if (!canReset || resetForm.processing) return;
+        resetForm.post(route('owner.reset-database'), { preserveScroll: true });
+    };
 
     const handleApprove = () => {
         if (!approvalModal.order) return;
@@ -582,6 +601,107 @@ export default function OwnerDashboard({
                     </div>
                 </div>
             </div>
+
+            {/* Danger Zone: Reset Database */}
+            <div className="mt-8 rounded-lg border-2 border-red-300 bg-red-50 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div className="flex items-start gap-3">
+                    <ShieldAlert className="h-6 w-6 text-red-600 shrink-0 mt-0.5" />
+                    <div>
+                        <h3 className="text-sm font-bold text-red-800">Danger Zone — Reset Database</h3>
+                        <p className="text-xs text-red-700 mt-1 max-w-2xl">
+                            Menghapus <span className="font-bold">seluruh data</span> (transaksi, jurnal, stok, audit log, user tambahan)
+                            dan mengembalikan database ke kondisi awal (data seed). Tindakan ini tidak dapat dibatalkan.
+                        </p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    onClick={() => setResetModalOpen(true)}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-red-600 text-white text-sm font-bold hover:bg-red-700 shadow-sm transition shrink-0"
+                >
+                    <DatabaseZap className="h-4 w-4" />
+                    Reset Database
+                </button>
+            </div>
+
+            {/* Modal: Reset Database */}
+            {resetModalOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+                    <form
+                        onSubmit={handleResetDatabase}
+                        className="bg-white rounded-lg border border-red-200 shadow-xl max-w-md w-full p-6 space-y-4"
+                    >
+                        <div className="flex items-center justify-between pb-3 border-b border-red-100">
+                            <h3 className="text-sm font-bold text-red-700 flex items-center gap-2">
+                                <AlertTriangle className="h-5 w-5 text-red-600" />
+                                Reset Database dari Awal?
+                            </h3>
+                            <button
+                                type="button"
+                                onClick={closeResetModal}
+                                disabled={resetForm.processing}
+                                className="text-slate-400 hover:text-slate-600 disabled:opacity-50"
+                            >
+                                <X className="h-4 w-4" />
+                            </button>
+                        </div>
+
+                        <div className="p-3 rounded bg-red-50 border border-red-200 text-xs text-red-800 space-y-1.5">
+                            <p className="font-bold">PERINGATAN: Tindakan ini permanen dan tidak dapat dibatalkan!</p>
+                            <ul className="list-disc pl-4 space-y-0.5">
+                                <li>Semua Sales Order, Purchase Order, Faktur, Pembayaran, POS, dan Jurnal akan dihapus.</li>
+                                <li>Semua pergerakan stok dan Audit Trail akan dihapus.</li>
+                                <li>User &amp; password dikembalikan ke data awal (seed).</li>
+                                <li>Semua user (termasuk Anda) akan otomatis logout.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                                Ketik <span className="font-mono font-bold text-red-600">CONFIRM</span> untuk melanjutkan:
+                            </label>
+                            <input
+                                type="text"
+                                autoFocus
+                                autoComplete="off"
+                                value={resetForm.data.confirmation}
+                                onChange={(e) => resetForm.setData('confirmation', e.target.value)}
+                                disabled={resetForm.processing}
+                                placeholder="CONFIRM"
+                                className="w-full rounded border-slate-300 text-sm font-mono focus:ring-red-500 focus:border-red-500"
+                            />
+                            {resetForm.errors.confirmation && (
+                                <p className="mt-1 text-[11px] text-red-600">{resetForm.errors.confirmation}</p>
+                            )}
+                        </div>
+
+                        {resetForm.processing && (
+                            <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                                <Clock className="h-3.5 w-3.5" />
+                                Sedang mereset database, mohon tunggu dan jangan tutup halaman ini...
+                            </p>
+                        )}
+
+                        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                            <button
+                                type="button"
+                                onClick={closeResetModal}
+                                disabled={resetForm.processing}
+                                className="px-3 py-1.5 rounded text-xs font-semibold text-slate-700 hover:bg-slate-100 transition disabled:opacity-50"
+                            >
+                                Batal
+                            </button>
+                            <button
+                                type="submit"
+                                disabled={!canReset || resetForm.processing}
+                                className="px-3.5 py-1.5 rounded text-xs font-bold bg-red-600 text-white hover:bg-red-700 transition disabled:opacity-40 disabled:cursor-not-allowed"
+                            >
+                                {resetForm.processing ? 'Mereset...' : 'Hapus & Reset Database'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            )}
 
             {/* Modal: Setujui Diskon */}
             {approvalModal.open && approvalModal.order && (

@@ -422,6 +422,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('owner')->name('owner.')->middleware('app.access:owner')->group(function () {
         Route::get('/', [OwnerDashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard', [OwnerDashboardController::class, 'index']);
+        Route::post('/reset-database', [OwnerDashboardController::class, 'resetDatabase'])->name('reset-database');
 
         // Persetujuan Diskon
         Route::get('/approvals/discounts', [OwnerDiscountApprovalController::class, 'index'])->name('approvals.discounts');
