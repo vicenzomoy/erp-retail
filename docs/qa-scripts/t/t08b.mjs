@@ -1,0 +1,21 @@
+export default async ({ login, go, shot, text, page }) => {
+  await login('warehouse');
+  await go('/inventory/products/TSP-L-BLK');
+  await page.getByText('Edit Atribut Varian (T-08)').click();
+  await page.waitForTimeout(500);
+  await page.locator('input').nth(0).fill('Kaos Basic Edisi Display');
+  await page.locator('input').nth(3).fill('165000');
+  await shot('T-08c_edit_TSP-L-BLK_diisi');
+  const btns = await page.$$eval('button', els => els.map(e => e.innerText.trim()).filter(Boolean));
+  console.log('BTNS', JSON.stringify(btns));
+  await page.locator('button', { hasText: /Simpan/ }).first().click();
+  await page.waitForTimeout(1500);
+  console.log('L AFTER', (await text('main')).slice(0, 700));
+  await shot('T-08d_TSP-L-BLK_setelah_disimpan');
+  await go('/inventory/products/TSP-M-BLK');
+  await page.getByText('Atribut & Pengaturan Harga (T-08)').click();
+  await page.waitForTimeout(300);
+  const vals = await page.$$eval('input', els => els.map(e => e.value));
+  console.log('M VALUES', JSON.stringify(vals));
+  await shot('T-08e_TSP-M-BLK_tetap_independen');
+};

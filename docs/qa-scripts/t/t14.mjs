@@ -1,0 +1,28 @@
+export default async ({ login, go, shot, text, page, api }) => {
+  await login('warehouse');
+  await go('/inventory/reporting/forecast');
+  await shot('T-13a_forecast_sebelum_reservasi');
+  await login('sales');
+  await go('/sales/orders/create?lead_id=L0007');
+  await page.waitForTimeout(400);
+  await page.locator('input[type=number]').first().fill('10');
+  await page.waitForTimeout(300);
+  await page.locator('button', { hasText: 'Simpan sebagai Draft' }).first().click();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(800);
+  console.log('SO URL', page.url());
+  await shot('T-14a_quotation_10_kaos');
+  await page.locator('button', { hasText: 'Konfirmasi Order' }).first().click();
+  await page.waitForTimeout(500);
+  await page.locator('button', { hasText: 'Ya, Konfirmasi' }).first().click();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1500);
+  console.log('AFTER', (await text('main')).slice(0, 600));
+  await shot('T-14b_konfirmasi_reservasi_ditolak_ATP');
+  await login('warehouse');
+  const r = await api('POST', '/inventory/reporting/forecast/reserve', { sales_order_id: 'SO0009', variant_sku: 'TSP-M-BLK', location_code: 'WH-PKU', qty: 10 });
+  console.log('RESERVE API', r.status, r.location, r.body.slice(0, 400));
+  await go('/inventory/reporting/forecast');
+  console.log('FLASH', (await text('main')).slice(0, 300));
+  await shot('T-14c_forecast_setelah_percobaan');
+};

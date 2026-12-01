@@ -1,0 +1,30 @@
+export default async ({ login, go, shot, text, page, api }) => {
+  await login('sales');
+  await go('/crm/leads/create');
+  await page.locator('select').nth(0).selectOption('C001');
+  await page.locator('select').nth(1).selectOption('JKT-M-BLK');
+  await page.locator('input[type=number]').first().fill('20');
+  await page.locator('input[type=text]').nth(1).fill('T-12: 20 jaket untuk C001');
+  await page.locator('button', { hasText: 'Simpan Prospek' }).click();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1000);
+  const leadUrl = page.url();
+  console.log('LEAD', leadUrl);
+  const leadId = leadUrl.split('/').pop();
+  await go('/sales/orders/create?lead_id=' + leadId);
+  await page.waitForTimeout(500);
+  const inputs = await page.$$eval('input,select', els => els.map((e, i) => `${i}|${e.type}|${e.value}`));
+  console.log('INPUTS', JSON.stringify(inputs));
+  // Diskon 15%
+  const nums = page.locator('input[type=number]');
+  await nums.nth(1).fill('15');
+  await page.waitForTimeout(400);
+  console.log('Q', (await text('main')).split('\n').filter(l => /Rp|Kredit|Headroom|Limit|AR/.test(l)).slice(0, 25).join(' | '));
+  await shot('T-12a_quotation_C001_20_jaket_diskon15');
+  await page.locator('button', { hasText: 'Simpan sebagai Draft' }).first().click();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1000);
+  console.log('SO URL', page.url());
+  console.log('SO', (await text('main')).slice(0, 1200));
+  await shot('T-12b_quotation_tersimpan');
+};

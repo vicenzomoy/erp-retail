@@ -1,0 +1,20 @@
+export default async ({ login, go, shot, text, page }) => {
+  await login('procurement');
+  await go('/purchase/orders/create');
+  await page.locator('select').nth(0).selectOption('V03');
+  await page.locator('select').nth(1).selectOption('NET30');
+  await page.locator('button', { hasText: 'Tambah Baris Produk' }).click();
+  await page.waitForTimeout(300);
+  await page.locator('select').nth(2).selectOption('JNS-30-BLU');
+  await page.locator('input[type=number]').first().fill('10');
+  await page.waitForTimeout(400);
+  console.log('TOT', (await text('main')).split('\n').filter(l => /Rp|DPP|PPN|Total/.test(l)).join(' | '));
+  await shot('T-19a_rfq_V03_10_JNS-30-BLU');
+  await page.locator('button', { hasText: 'Simpan Draft (RFQ)' }).click();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1000);
+  console.log('URL', page.url());
+  const btns = await page.$$eval('button', els => els.map(e => e.innerText.trim()).filter(Boolean));
+  console.log('BTNS', JSON.stringify(btns));
+  await shot('T-19b_rfq_draft');
+};

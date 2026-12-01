@@ -1,0 +1,23 @@
+export default async ({ login, go, shot, text, page }) => {
+  await login('cashier');
+  await go('/pos/orders/create');
+  const tile = page.locator('button', { hasText: 'CAP-OS-BLK' }).first();
+  await tile.click(); await page.waitForTimeout(150); await tile.click(); await page.waitForTimeout(400);
+  await page.locator('button', { hasText: /^PAS$/ }).click();
+  await page.waitForTimeout(300);
+  const v = await page.evaluate(() => { const i = document.querySelector('input[type=number][step="1000"]'); return { value: i.value, valid: i.checkValidity(), msg: i.validationMessage }; });
+  console.log('PAS VALIDITY', JSON.stringify(v));
+  await page.locator('button[type=submit]').click();
+  await page.waitForTimeout(800);
+  await shot('DEF-12_pos_bayar_pas_diblokir_step1000');
+  await page.locator('input[type=number][step="1000"]').fill('220000');
+  await page.waitForTimeout(300);
+  await shot('T-31a_keranjang_2_topi_tunai_220rb');
+  await page.locator('button[type=submit]').click();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1500);
+  console.log('URL', page.url());
+  console.log('RCPT', (await text('main')).slice(0, 1500));
+  await shot('T-31b_struk_pos');
+  console.log('PASJSON', JSON.stringify(v));
+};

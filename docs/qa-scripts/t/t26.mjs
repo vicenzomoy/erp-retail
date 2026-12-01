@@ -1,0 +1,24 @@
+export default async ({ login, go, shot, text, page, api }) => {
+  await login('finance');
+  await go('/accounting/payments/create?document_id=' + encodeURIComponent('BILL/2026/12/0001') + '&document_type=vendor_bill');
+  await page.waitForTimeout(500);
+  const inputs = await page.$$eval('input,select', els => els.map((e, i) => `${i}|${e.type}|${e.value}`));
+  console.log('INPUTS', JSON.stringify(inputs));
+  await shot('T-26a_form_bayar_bill');
+  const btn = page.locator('button', { hasText: /Konfirmasi/ }).last();
+  console.log('BTN', await btn.innerText());
+  await btn.dblclick();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1500);
+  console.log('URL', page.url());
+  console.log('PAY', (await text('main')).slice(0, 600));
+  await shot('T-26b_pembayaran_bill');
+  const key = 'T26-BILL-0001-FIXED';
+  const body = { document_type: 'vendor_bill', document_id: 'BILL/2026/12/0001', amount: 1491840, payment_method: 'bank_transfer', bank_account_code: '1020', idempotency_key: key };
+  const r1 = await api('POST', '/accounting/payments', body);
+  const r2 = await api('POST', '/accounting/payments', body);
+  console.log('API1', r1.status, r1.location, r1.body.slice(0, 300));
+  console.log('API2', r2.status, r2.location, r2.body.slice(0, 300));
+  await page.setContent(`<pre style="font:13px monospace;padding:20px;white-space:pre-wrap">T-26 Pelunasan BILL/2026/12/0001 dikirim ulang\n\nUI: double-click tombol konfirmasi bayar -> ${page.url()}\nAPI #1 (idempotency_key=${key}) => HTTP ${r1.status} ${r1.location ?? ''}\n${r1.location ? '' : r1.body.slice(0, 300)}\nAPI #2 (key sama) => HTTP ${r2.status} ${r2.location ?? ''}\n${r2.location ? '' : r2.body.slice(0, 300)}</pre>`);
+  await shot('T-26c_pembayaran_ganda_api');
+};

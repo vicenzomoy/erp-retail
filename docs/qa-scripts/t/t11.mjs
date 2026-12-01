@@ -1,0 +1,20 @@
+export default async ({ login, go, shot, text, page }) => {
+  await login('sales');
+  await go('/sales/orders/create?lead_id=L0007');
+  await page.waitForTimeout(500);
+  await page.locator('input[type=number]').first().fill('4');
+  await page.waitForTimeout(300);
+  console.log('FORM', (await text('main')).slice(-400));
+  await shot('T-11a_quotation_C002_4_kaos');
+  await page.locator('button', { hasText: 'Simpan sebagai Draft' }).first().click();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(800);
+  console.log('URL', page.url());
+  await shot('T-11b_quotation_draft');
+  page.on('dialog', d => d.accept());
+  await page.locator('button', { hasText: 'Konfirmasi Order' }).first().click();
+  await page.waitForTimeout(800);
+  const modalBtns = await page.$$eval('button', els => els.map(e => e.innerText.trim()).filter(Boolean));
+  console.log('BTNS after click', JSON.stringify(modalBtns));
+  await shot('T-11c_konfirmasi_dialog');
+};
