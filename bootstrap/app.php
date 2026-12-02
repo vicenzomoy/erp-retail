@@ -6,7 +6,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-return Application::configure(basePath: dirname(__DIR__))
+$app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
@@ -56,3 +56,35 @@ return Application::configure(basePath: dirname(__DIR__))
             return $response;
         });
     })->create();
+
+// Vercel Serverless memiliki filesystem read-only kecuali /tmp.
+// Arahkan storage Laravel ke /tmp/storage dan pastikan subdirektorinya tersedia.
+$isVercel = isset($_ENV['VERCEL'])
+    || isset($_SERVER['VERCEL'])
+    || getenv('VERCEL') !== false
+    || isset($_ENV['VERCEL_ENV'])
+    || isset($_SERVER['VERCEL_ENV'])
+    || getenv('VERCEL_ENV') !== false;
+
+if ($isVercel) {
+    $storagePath = '/tmp/storage';
+
+    foreach ([
+        $storagePath,
+        $storagePath . '/app/private',
+        $storagePath . '/app/public',
+        $storagePath . '/framework/cache/data',
+        $storagePath . '/framework/sessions',
+        $storagePath . '/framework/testing',
+        $storagePath . '/framework/views',
+        $storagePath . '/logs',
+    ] as $dir) {
+        if (! is_dir($dir)) {
+            @mkdir($dir, 0755, true);
+        }
+    }
+
+    $app->useStoragePath($storagePath);
+}
+
+return $app;

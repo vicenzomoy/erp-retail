@@ -1,0 +1,15 @@
+/.git
+/vendor
+/node_modules
+/tests
+/docs
+/public/hot
+/storage/logs/*.log
+/storage/framework/views/*.php
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/.env
+/.env.*
+!/.env.example
+/.phpunit.result.cache
+/check_users.php
