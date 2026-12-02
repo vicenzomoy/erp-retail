@@ -53,14 +53,3 @@ Handout meminta contoh keluaran AI yang **UI-nya meyakinkan tetapi aturan bisnis
 2. Aturan bisnis (SR-xx) diuji lewat skenario T-xx. Hasil uji AI **wajib** ditinjau ulang secara manual minimal untuk skenario FAIL dan defect Critical/Major ([03_Defect_Log.md](03_Defect_Log.md)).
 3. Data sensitif (password produksi, `DATABASE_URL`, API key) tidak dikirim ke AI. Kredensial yang muncul hanya akun demo dari seeder.
 4. Keputusan desain yang diambil AI dicatat di [01_Decision_Log.md](01_Decision_Log.md) dan memerlukan persetujuan tim.
-
-## 5. Pernyataan
-
-Kami menyatakan penggunaan AI di atas sesuai kenyataan. Tanggung jawab atas kebenaran kode, data, dan hasil pengujian tetap pada tim.
-
-| Nama            | Tanda tangan | Tanggal |
-| :-------------- | :----------- | :------ |
-| Antonius Tanoto |              |         |
-| Vicenzo         |              |         |
-| Joseph Tanamal  |              |         |
-| Gilbert Chandra |              |         |

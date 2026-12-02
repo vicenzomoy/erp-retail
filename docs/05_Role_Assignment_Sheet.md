@@ -53,12 +53,3 @@ R = pelaksana · A = satu penanggung jawab keputusan · C = dimintai masukan · 
 | Owner | owner.demo | Semua modul + Dashboard Owner & persetujuan diskon |
 | *Super Admin (tambahan, DI-03)* | superadmin.demo | Setara Owner + Manajemen User |
 | *Auditor (tambahan, DI-03)* | auditor.demo | Audit Trail (read-only) |
-
-## 5. Persetujuan
-
-| Peran | Nama | Tanda tangan | Tanggal |
-| :--- | :--- | :--- | :--- |
-| M1 | | | |
-| M2 | | | |
-| M3 | | | |
-| M4 | | | |

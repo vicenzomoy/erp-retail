@@ -1,6 +1,6 @@
 # Team Agreement
 
-> **Status: Disepakati tim (2 Desember 2026).** Isi diselaraskan dengan cara kerja yang terlihat di repo (satu branch `main`, commit berbahasa Indonesia, aturan [AGENTS.md](../AGENTS.md)). Berlaku setelah ditandatangani seluruh anggota pada §8.
+> **Status: Disepakati tim (2 Desember 2026).** Isi diselaraskan dengan cara kerja yang terlihat di repo (satu branch `main`, commit berbahasa Indonesia, aturan [AGENTS.md](../AGENTS.md)).
 
 **Proyek:** Bara Wear ERP — PT Bara Ritel Nusantara
 **Anggota:** M1 Antonius898 (PO/PM/BA) · M2 Vicenzo (Lead AI Developer) · M3 Jrtrz (UI/UX & Frontend) · M4 GilbertChandra (QA & Deployment)
@@ -77,12 +77,3 @@
 1. Perbedaan teknis dibahas dulu dengan pemilik modul. Bila belum sepakat, diputuskan di rapat rutin dengan voting mayoritas. Jika seri, keputusan diambil oleh M1 (pemegang A untuk Decision Log dan kebutuhan).
 2. Anggota yang tidak memenuhi tenggat memberi kabar sebelum tenggat. Pekerjaan bisa dialihkan dengan persetujuan tim, dan pengalihan dicatat di tabel kontribusi.
 3. Kontribusi dinilai dari commit, modul, skenario yang diuji, dan dokumen ([07_Kontribusi_dan_Riwayat_Commit.md](07_Kontribusi_dan_Riwayat_Commit.md)).
-
-## 8. Tanda tangan
-
-| Nama  | Tanda tangan | Tanggal |
-| :---- | :----------- | :------ |
-| Antonius Tanoto |              |         |
-| Vicenzo |              |         |
-| Joseph Tanamal |              |         |
-| Gilbert Chandra |              |         |
