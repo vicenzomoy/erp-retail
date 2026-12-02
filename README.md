@@ -25,7 +25,7 @@ Sistem ini menghubungkan Sales/CRM, Inventory, Purchase, Accounting/Invoicing, P
 | M3 · UI/UX & Frontend Lead | Jrtrz | Accounting, Invoicing |
 | M4 · QA & Deployment Lead | GilbertChandra | Point of Sale, Inventory (co-owner), pengujian |
 
-**Perubahan kepemilikan/peran** (wajib dicatat di README menurut handout §1): deployment Railway terutama dikerjakan M2 (Vicenzo); Beranda App Switcher (F-01) dibuat M3 (Jrtrz); beberapa perbaikan Accounting (nota kredit, laporan pajak) dan Purchase (persetujuan PO) dikerjakan M4 (GilbertChandra). Rincian di [docs/05_Role_Assignment_Sheet.md](docs/05_Role_Assignment_Sheet.md). Pemetaan anggota → M1–M4 sudah dikonfirmasi tim (1-12-2026).
+**Perubahan kepemilikan/peran** (wajib dicatat di README menurut handout §1): deployment Railway **dialihkan resmi dari M4 ke M2 (Vicenzo)**, M4 tetap menguji ulang setelah deploy; Beranda App Switcher (F-01) dibuat M3 (Jrtrz); beberapa perbaikan Accounting (nota kredit, laporan pajak) dan Purchase (persetujuan PO) dikerjakan M4 (GilbertChandra). Rincian di [docs/05_Role_Assignment_Sheet.md](docs/05_Role_Assignment_Sheet.md). Pemetaan anggota → M1–M4 sudah dikonfirmasi tim (1-12-2026).
 
 ---
 

@@ -1,16 +1,16 @@
 # Kontribusi Anggota & Riwayat Commit
 
 Sumber data: `git log` branch `main` (62 commit, 28 Okt – 1 Des 2026). Statistik baris dihitung dengan `git log --author=<nama> --shortstat`. Angka ini ikut menghitung file hasil build dan seeder besar, jadi **bukan** ukuran tunggal bobot kerja.
-Peran M1–M4 dan pembagian F/T mengikuti handout §1, dan pemetaan anggota → M sudah dikonfirmasi tim (lihat [05_Role_Assignment_Sheet.md](05_Role_Assignment_Sheet.md)). Nama lengkap masih [ISI].
+Peran M1–M4 dan pembagian F/T mengikuti handout §1, dan pemetaan anggota → M sudah dikonfirmasi tim (lihat [05_Role_Assignment_Sheet.md](05_Role_Assignment_Sheet.md)). Nama lengkap dikonfirmasi tim (2-12-2026).
 
 ## 1. Tabel kontribusi (format handout §10: anggota, role, modul, F dibuat, T diuji, commit kunci)
 
 | Anggota | Role | Modul | F dibuat | T diuji (tanggung jawab handout) · hasil 1-12-2026 | Commit | +/− baris | Commit kunci |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
-| **Antonius898** [ISI nama] | **M1** PO + PM + BA | Sales; CRM | F-03, F-05, F-06, F-07, F-11 | T-05 ✅, T-06 ❌, T-09 ❌, T-10 ✅, T-11 ✅, T-12 ✅ | 2 | +7.116 / −9 | `ca8843c` modul Sales · `ccea161` modul CRM |
-| **Vicenzo** [ISI nama] | **M2** Lead AI Developer | Purchase; Inventory (lead) · dataset & seeder · deployment Railway (lihat perubahan kepemilikan) | F-04, F-08, F-09, F-12, F-13, F-20 (+ role Auditor, F-22) | T-07 ✅, T-08 ✅, T-13 ✅, T-14 ❌, T-15 ✅, T-16 ✅, T-19 ✅, T-20 ✅, T-21 ✅, T-22 ✅, T-35 ✅, T-36 ✅ | 39 | +66.632 / −9.216 | `cc96b06` Initial commit · `1dc851b` tabel & seeder dataset awal · `e2c2698` modul Inventory · `d6777f7` modul Purchase · `a9a3127` alur RFQ → konfirmasi · `e3189ac` riwayat pergerakan stok · `6a7faf6` role Auditor · `2f5e1b0`/`540f930` PHP 8.4 & HTTPS untuk Railway |
-| **Jrtrz** [ISI nama] | **M3** UI/UX & Frontend Lead | Accounting; Invoicing · Beranda App Switcher | F-10, F-14, F-15, F-16, F-19, F-23 (+ F-01 beranda) | T-17 ✅, T-18 ✅, T-23 ✅, T-24 ✅, T-25 ✅, T-26 ✅, T-27 ✅, T-28 ✅, T-33 ✅, T-34 ✅ | 2 | +8.566 / −198 | `835f9a5` Beranda App Switcher · `5da2be4` modul Accounting |
-| **GilbertChandra** [ISI nama] | **M4** QA & Deployment Lead | Point of Sale; Inventory (co-owner) · Dashboard Owner · analitik · Super Admin/Auditor · Reset Database | F-01 (RBAC tambahan), F-02, F-17, F-18, F-21, F-22, F-24 (+ bantuan F-12 persetujuan PO, F-19 nota kredit, F-23 laporan pajak) | T-01 ✅, T-02 ✅, T-03 ✅, T-04 ✅, T-29 ✅, T-30 ❌, T-31 ❌, T-32 ✅, T-37 ✅, T-38 ❌, T-39 ✅, T-40 ✅ · **eksekusi seluruh T-01..T-40 (dibantu AI)** | 19 | +18.454 / −743 | `5d1fcbe` membuat POS · `64cf6ca` dashboard Owner · `3390e93` lapor pajak · `9005cfc` data penjualan 1 tahun & analisis musiman · `34916a4` persetujuan PO · `7f8c705` selisih POS · `a73b866` stok tidak boleh minus · `d9f909e` nota kredit · `8db8932` user superadmin · `77c692e` reset database · `e2654e3` koneksi direct Neon |
+| **Antonius898** (Antonius Tanoto) | **M1** PO + PM + BA | Sales; CRM | F-03, F-05, F-06, F-07, F-11 | T-05 ✅, T-06 ❌, T-09 ❌, T-10 ✅, T-11 ✅, T-12 ✅ | 2 | +7.116 / −9 | `ca8843c` modul Sales · `ccea161` modul CRM |
+| **Vicenzo** (Vicenzo) | **M2** Lead AI Developer | Purchase; Inventory (lead) · dataset & seeder · deployment Railway (lihat perubahan kepemilikan) | F-04, F-08, F-09, F-12, F-13, F-20 (+ role Auditor, F-22) | T-07 ✅, T-08 ✅, T-13 ✅, T-14 ❌, T-15 ✅, T-16 ✅, T-19 ✅, T-20 ✅, T-21 ✅, T-22 ✅, T-35 ✅, T-36 ✅ | 39 | +66.632 / −9.216 | `cc96b06` Initial commit · `1dc851b` tabel & seeder dataset awal · `e2c2698` modul Inventory · `d6777f7` modul Purchase · `a9a3127` alur RFQ → konfirmasi · `e3189ac` riwayat pergerakan stok · `6a7faf6` role Auditor · `2f5e1b0`/`540f930` PHP 8.4 & HTTPS untuk Railway |
+| **Jrtrz** (Joseph Tanamal) | **M3** UI/UX & Frontend Lead | Accounting; Invoicing · Beranda App Switcher | F-10, F-14, F-15, F-16, F-19, F-23 (+ F-01 beranda) | T-17 ✅, T-18 ✅, T-23 ✅, T-24 ✅, T-25 ✅, T-26 ✅, T-27 ✅, T-28 ✅, T-33 ✅, T-34 ✅ | 2 | +8.566 / −198 | `835f9a5` Beranda App Switcher · `5da2be4` modul Accounting |
+| **GilbertChandra** (Gilbert Chandra) | **M4** QA & Deployment Lead | Point of Sale; Inventory (co-owner) · Dashboard Owner · analitik · Super Admin/Auditor · Reset Database | F-01 (RBAC tambahan), F-02, F-17, F-18, F-21, F-22, F-24 (+ bantuan F-12 persetujuan PO, F-19 nota kredit, F-23 laporan pajak) | T-01 ✅, T-02 ✅, T-03 ✅, T-04 ✅, T-29 ✅, T-30 ❌, T-31 ❌, T-32 ✅, T-37 ✅, T-38 ❌, T-39 ✅, T-40 ✅ · **eksekusi seluruh T-01..T-40 (dibantu AI)** | 20 | +18.454 / −743 (tanpa commit dokumentasi `3de7ba4`) | `5d1fcbe` membuat POS · `64cf6ca` dashboard Owner · `3390e93` lapor pajak · `9005cfc` data penjualan 1 tahun & analisis musiman · `34916a4` persetujuan PO · `7f8c705` selisih POS · `a73b866` stok tidak boleh minus · `d9f909e` nota kredit · `8db8932` user superadmin · `77c692e` reset database · `e2654e3` koneksi direct Neon |
 
 Catatan:
 - Kolom "T diuji" memakai pembagian tanggung jawab dari handout. Eksekusi aktual T-01..T-40 tanggal 1-12-2026 dilakukan sekali untuk seluruh skenario lewat sesi AI yang diminta GilbertChandra (M4, QA Lead). Setiap pemilik modul **wajib meninjau ulang** hasil skenario miliknya, terutama yang ❌ (lihat [02_Hasil_Pengujian_T01-T40.md](02_Hasil_Pengujian_T01-T40.md)).
@@ -22,10 +22,10 @@ Catatan:
 | Anggota | Jumlah commit | Commit pertama | Commit terakhir |
 | :--- | :---: | :--- | :--- |
 | Vicenzo | 39 | 2026-10-28 | 2026-11-21 |
-| GilbertChandra | 19 | 2026-11-04 | 2026-12-01 |
+| GilbertChandra | 20 | 2026-11-04 | 2026-12-01 |
 | Antonius898 | 2 | 2026-11-04 | 2026-11-05 |
 | Jrtrz | 2 | 2026-11-05 | 2026-11-05 |
-| **Total** | **62** | | |
+| **Total** | **63** | | |
 
 ## 3. Riwayat commit lengkap (kronologis)
 
@@ -99,3 +99,4 @@ git log --reverse --date=short --format="%h | %ad | %an | %s"
 | 60 | `77c692e` | 2026-12-01 | GilbertChandra | owner hapus database |
 | 61 | `9cb39e1` | 2026-12-01 | GilbertChandra | Merge branch 'main' of https://github.com/vicenzomoy/erp-retail |
 | 62 | `e2654e3` | 2026-12-01 | GilbertChandra | menambahkan DATABASE_URL_DIRECT ke .env |
+| 63 | `3de7ba4` | 2026-12-01 | GilbertChandra | update readme, decision log, hasil test |

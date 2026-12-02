@@ -31,6 +31,8 @@ Bagian A berisi konflik antar-pemangku kepentingan dari SR. Bagian B berisi kepu
 | DL-14 | SR-23 vs model Odoo (COGS saat invoice): waktu pengakuan biaya | COGS diakui saat Delivery Done (standard cost), dibalik saat retur | — (simplifikasi sesuai handout) | T-15, T-16, T-27, T-33 ✅ | Diterapkan |
 | DL-15 | SR-12/SR-24 vs stok bersih: barang ditolak | Accepted & rejected dipisah; rejected tidak menambah stok tetapi tetap tercatat outstanding | Gudang (input lebih rinci) | T-21 ✅, T-22 ✅ | Diterapkan |
 | DL-16 | SR-21 vs kemudahan master data: varian | Satu SKU per kombinasi produk-ukuran-warna; stok & biaya per SKU | — | T-07 ✅, T-08 ✅ | Diterapkan |
+| DL-17 | SR-10 vs SR-01: kirim parsial vs tagih penuh | Delivery boleh divalidasi sebagian; sisa otomatis jadi Backorder dengan qty tepat; invoice hanya atas qty terkirim | Gudang (dokumen backorder tambahan), Rizal (tagihan bertahap) | T-15 ✅, T-16 ✅ | Diterapkan |
+| DL-18 | SR-13 vs SR-05: tagihan vendor sampai satuan vs bayar cepat | Three-way match PO–Receipt–Bill; billed qty ≤ accepted − sudah ditagih; kelebihan ditolak sebelum posting | Agus & vendor (bill harus dikoreksi) | T-23 ✅, T-24 ✅ | Diterapkan |
 
 ### Rincian (format Decision Defense)
 
@@ -113,6 +115,16 @@ Bagian A berisi konflik antar-pemangku kepentingan dari SR. Bagian B berisi kepu
 | Problem (SR) | Options considered | Decision + F/S | Trade-off & who is worse off | Evidence (T) |
 | :--- | :--- | :--- | :--- | :--- |
 | Ukuran M ≠ L walau model sama | A. Satu produk dengan atribut · B. Satu record per SKU varian | **B.** F-04 · S-04 | Master data lebih banyak baris | T-07 PASS · T-08 PASS |
+
+#### DL-17 · SR-10 vs SR-01 — Pengiriman parsial dan backorder
+| Problem (SR) | Options considered | Decision + F/S | Trade-off & who is worse off | Evidence (T) |
+| :--- | :--- | :--- | :--- | :--- |
+| SR-10 (Laila, Kepala Toko): pesanan separuh pun harus bisa dikirim asal sisa tidak hilang. SR-01 (Rizal, Sales): ingin menagih 100% saat konfirmasi | A. Kirim hanya bila semua qty tersedia · B. Validasi parsial + Backorder otomatis, invoice atas qty terkirim · C. Pecah SO manual menjadi dua pesanan | **B.** F-09, F-10 · S-07, S-09. Validasi Delivery membuat Backorder (`parent_delivery_id`) untuk sisa qty; COGS diakui per unit terkirim; validasi ulang delivery lama ditolak secara idempoten | Gudang mengelola dokumen backorder tambahan; Rizal menagih bertahap. **Mitigasi:** backorder tampil di smart button SO; invoice bisa dibuat setiap kali ada pengiriman. **Risiko bila dibalik:** pelanggan menunggu seluruh barang (opsi A) atau sisa pesanan hilang dan stok/COGS ganda (opsi C) | T-15 PASS (2/4 terkirim, backorder 2, COGS Rp176.000) · T-16 PASS (total 4, COGS Rp352.000, tanpa stock move ganda) |
+
+#### DL-18 · SR-13 vs SR-05 — Three-way match tagihan vendor
+| Problem (SR) | Options considered | Decision + F/S | Trade-off & who is worse off | Evidence (T) |
+| :--- | :--- | :--- | :--- | :--- |
+| SR-13 (Maya, Finance): tagihan harus cocok dengan PO dan barang masuk sampai satuan. SR-05 (Agus, Purchase): ingin vendor cepat dibayar sesuai PO | A. Bill mengikuti qty PO · B. Three-way match: billed ≤ accepted − billed sebelumnya · C. B dengan toleransi selisih kecil berotorisasi | **B.** F-14 · S-12. `VendorBillService` menolak kelebihan qty dengan error `three_way_match` sebelum posting | Agus & vendor: bill yang melebihi accepted harus diperbaiki dulu. **Mitigasi:** form bill menampilkan qty accepted yang masih bisa ditagih; opsi C sebagai *Later*. **Risiko bila dibalik:** perusahaan menagihkan dan membayar 2 unit rusak/tidak diterima (kasus PO V03 JNS-30-BLU) | T-23 PASS (bill 8 unit Rp1.491.840) · T-24 PASS (bill 10 unit ditolak, 422) |
 
 ---
 

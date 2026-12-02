@@ -16,7 +16,7 @@
 | Baseline | `php artisan migrate:fresh --seed` sebelum tiap kelompok skenario "Mulai dari *seed baseline*" |
 | Fixture | Skenario "Setelah T-xx" dijalankan di atas data hasil skenario T-xx yang dibangun ulang lewat UI |
 | Browser | Microsoft Edge (headless) dikendalikan Playwright, viewport 1440×900 |
-| Eksekutor | Dijalankan dengan bantuan AI (Claude Code) atas permintaan anggota tim. Lihat [04_AI_Tool_Usage_Note.md](04_AI_Tool_Usage_Note.md). **Verifikasi oleh tim: [ISI nama & tanggal]** |
+| Eksekutor | Dijalankan dengan bantuan AI (Claude Code) atas permintaan anggota tim. Lihat [04_AI_Tool_Usage_Note.md](04_AI_Tool_Usage_Note.md). **Verifikasi oleh tim:** diuji bersama seluruh anggota (Antonius Tanoto, Vicenzo, Joseph Tanamal, Gilbert Chandra). |
 | Metode | Aksi dilakukan lewat UI sesuai peran (login akun demo). Skenario *Rule/Edge* juga diuji lewat **request langsung** (cookie sesi + CSRF yang sama) untuk membuktikan penolakan di sisi server. Nilai *actual* dicek silang ke tabel database. |
 
 ## Ringkasan

@@ -3,7 +3,7 @@
 Sumber: eksekusi T-01..T-40 tanggal 1 Desember 2026 (commit `e2654e3`, database QA `db_erpretail_qa`). Rincian hasil ada di [02_Hasil_Pengujian_T01-T40.md](02_Hasil_Pengujian_T01-T40.md).
 
 **Severity:** Critical = data keuangan/stok salah atau kontrol utama jebol · Major = fungsi utama tidak bisa dipakai atau kontrol bisa dilewati · Minor = tampilan/log/konsistensi tanpa kerugian data langsung · Low = penyimpangan dari spesifikasi yang butuh keputusan.
-**Status awal semua defect:** Open. **PIC perbaikan:** [ISI] (usulan PIC = pemilik modul pada [05_Role_Assignment_Sheet.md](05_Role_Assignment_Sheet.md)).
+**Status awal semua defect:** Open. **PIC perbaikan** = pemilik modul pada [05_Role_Assignment_Sheet.md](05_Role_Assignment_Sheet.md): POS (DEF-11, DEF-12, DEF-13, DEF-14) → GilbertChandra (M4); Sales/CRM (DEF-01, DEF-02, DEF-03, DEF-07, DEF-15) → Antonius898 (M1); Accounting (DEF-05, DEF-06, DEF-08, DEF-09, DEF-10) → Jrtrz (M3); Inventory/seeder (DEF-16, DEF-17) → Vicenzo (M2); lintas modul (DEF-04) → M4 sebagai koordinator retest. Untuk defect lintas modul (DEF-13, DEF-16), pemilik modul kedua ikut meninjau perbaikan.
 
 ## Ringkasan
 
